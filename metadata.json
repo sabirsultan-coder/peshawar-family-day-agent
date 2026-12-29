@@ -1,0 +1,6 @@
+{
+  "name": "Peshawar Family Day Agent",
+  "description": "Multi-step family outing planner for Peshawar with dual-source data checks, offer validation, accessibility filtering, and midday rain replanning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
