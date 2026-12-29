@@ -1,0 +1,32 @@
+name: Extract app archive
+
+"on":
+  push:
+    branches: [main]
+    paths: [".github/workflows/unzip.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive and commit app contents
+        run: |
+          set -euo pipefail
+          unzip -o peshawar-family-day-agent-github.zip
+          rm -f peshawar-family-day-agent-github.zip
+          rm -rf __MACOSX
+          find . -type f \( -name ".env" -o -name ".env.local" -o -name "*.pem" -o -name "*.key" -o -name ".DS_Store" \) -not -path "./.git/*" -print -delete
+          test -f README.md
+          echo "Repository root after extraction:"
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add Peshawar Family Day Agent app"
+          git push origin HEAD:main
